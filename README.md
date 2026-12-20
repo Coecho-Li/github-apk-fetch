@@ -93,6 +93,18 @@ python3 scripts/main.py --package com.github.android --slug github
 产物在 `publish/`（可发布文件、`release-notes.md`、`release.env`、`result.json`）。
 本机网络受限时通常拉不到包，这一步在 CI 里跑才有意义。
 
+## 给 Obtainium / ObtainX 的包名提示
+
+仓库根目录的 `app/build.gradle` 只有一行：
+
+```groovy
+applicationId "com.github.android"
+```
+
+它不是用来构建的，只是给 Obtainium / ObtainX 的 GitHub 源推断包名用的。
+本仓库只搬运 APK，没有真实 Android 工程文件；缺这一行时客户端会提示
+“无法推断包 ID，需要下载一次 APK 读取 manifest”。新增包名时同步改这一行。
+
 ## 说明
 
 - 安装包来自第三方镜像，仓库只做「多源交叉 + 签名校验」，不托管源码。
